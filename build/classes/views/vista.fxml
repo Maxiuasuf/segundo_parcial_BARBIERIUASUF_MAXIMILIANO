@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="512.0" prefWidth="861.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.Controlador">
+
+    <HBox spacing="20" AnchorPane.bottomAnchor="40" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
+
+        <!-- Columna izquierda: Productos -->
+        <VBox prefWidth="420" spacing="8">
+            <Label style="-fx-font-weight: bold;" text="Productos" />
+            <TableView fx:id="tablaProductos" prefHeight="380" prefWidth="420">
+                <columns>
+                    <TableColumn fx:id="colNombre" prefWidth="180" text="Nombre" />
+                    <TableColumn fx:id="colPrecio" prefWidth="120" text="Precio" />
+                    <TableColumn fx:id="colStock" prefWidth="100" text="Stock" />
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Columna central: Cantidad + Agregar -->
+        <VBox alignment="CENTER" prefWidth="140" spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Cant:" />
+                <TextField fx:id="txtCantidad" prefWidth="60" />
+            </HBox>
+            <Button onAction="#agregarAlCarrito" text="Agregar" />
+        </VBox>
+
+        <!-- Columna derecha: Carrito -->
+        <VBox prefWidth="230" spacing="8">
+            <Label style="-fx-font-weight: bold;" text="Carrito" />
+            <ListView fx:id="listaCarrito" prefHeight="393.0" prefWidth="217.0" />
+            <Button maxWidth="Infinity" onAction="#confirmarCompra" text="Confirmar compra" />
+        </VBox>
+
+    </HBox>
+
+    <!-- Label de mensajes/errores, abajo de todo -->
+    <Label fx:id="lblMensaje" style="-fx-text-fill: red;" text="" wrapText="true" AnchorPane.bottomAnchor="10" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" />
+
+</AnchorPane>
